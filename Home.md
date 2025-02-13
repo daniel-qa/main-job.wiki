@@ -12,7 +12,7 @@
 ### [Git](https://github.com/daniel-qa/git/wiki)
 
 
-## 雲端服務
+## Cloud Services
 
 ### [Azure Colud](https://github.com/daniel-qa/main-job/wiki/Azure-Colud)
 
