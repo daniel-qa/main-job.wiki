@@ -12,6 +12,10 @@
 ### [Git](https://github.com/daniel-qa/git/wiki)
 
 
+## 雲端服務
+
+### [Azure Colud](https://github.com/daniel-qa/main-job/wiki/Azure-Colud)
+
 ## 專案管理
 
 ### [Project Management](https://github.com/daniel-qa/Project-Management/wiki)
