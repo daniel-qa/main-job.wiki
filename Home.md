@@ -19,3 +19,7 @@
 ## 專案管理
 
 ### [Project Management](https://github.com/daniel-qa/Project-Management/wiki)
+
+## 生成式AI 應用
+
+### [Generative AI](https://github.com/daniel-qa/Generative-AI-/wiki)
