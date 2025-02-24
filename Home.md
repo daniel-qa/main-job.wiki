@@ -8,6 +8,8 @@
 
 ### [Node JS](https://github.com/daniel-qa/Node.js/wiki)
 
+### [javascript](https://github.com/daniel-qa/javascript/wiki)
+
 ## 版本控管
 
 ### [Git](https://github.com/daniel-qa/git/wiki)
