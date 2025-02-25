@@ -18,6 +18,8 @@
 
 ### [Linux](https://github.com/daniel-qa/linux/wiki)
 
+### [Windows](https://github.com/daniel-qa/windows/wiki)
+
 ## Cloud Services
 
 ### [Azure Colud](https://github.com/daniel-qa/main-job/wiki/Azure-Colud)
