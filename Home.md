@@ -10,7 +10,9 @@
 
 ### [javascript](https://github.com/daniel-qa/javascript/wiki)
 
-## 程式開發(Desktop)
+## Language
+
+## [Python](https://github.com/daniel-qa/Python/wiki)
 
 ## 版本控管
 
