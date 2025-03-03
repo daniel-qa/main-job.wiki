@@ -4,6 +4,8 @@
 
 ## 程式開發(網頁)
 
+### [AI Testing](https://github.com/daniel-qa/AI-Testing/wiki)
+
 ### [Vue JS](https://github.com/daniel-qa/Vue/wiki)
 
 ### [Node JS](https://github.com/daniel-qa/Node.js/wiki)
@@ -36,4 +38,3 @@
 
 ### [Generative AI](https://github.com/daniel-qa/Generative-AI-/wiki)
 
-### [AI Testing]()
