@@ -16,6 +16,8 @@
 
 ## [Python](https://github.com/daniel-qa/Python/wiki)
 
+## [C#](https://github.com/daniel-qa/C_Sharp/wiki)
+
 ## 版本控管
 
 ### [Git](https://github.com/daniel-qa/git/wiki)
