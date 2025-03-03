@@ -38,7 +38,7 @@
 
 ## 網頁伺服器
 
-## [Apache](https://github.com/daniel-qa/Apache)
+## [Apache](https://github.com/daniel-qa/Apache/wiki)
 
 ## [Nginx](https://github.com/daniel-qa/nginx/wiki)
 
