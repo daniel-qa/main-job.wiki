@@ -42,6 +42,8 @@
 
 ## [Nginx](https://github.com/daniel-qa/nginx/wiki)
 
+## IDE
+
 ## 生成式AI 應用
 
 ### [Generative AI](https://github.com/daniel-qa/Generative-AI-/wiki)
