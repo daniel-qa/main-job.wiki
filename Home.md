@@ -44,6 +44,8 @@
 
 ## IDE
 
+### [Visual-Studio](https://github.com/daniel-qa/Visual-Studio/wiki)
+
 ## 生成式AI 應用
 
 ### [Generative AI](https://github.com/daniel-qa/Generative-AI-/wiki)
