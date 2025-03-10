@@ -14,7 +14,7 @@
 
 ## 程式開發(Backend)
 
-## FastAIP
+## FastAPI
 
 https://fastapi.tiangolo.com/zh-hant/
 
