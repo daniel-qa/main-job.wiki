@@ -54,6 +54,12 @@ uvicorn main:app --reload
 ```
 這樣就會在 http://localhost:8000 啟動一個開發伺服器。你可以在瀏覽器中訪問它，或者使用 Postman 來測試。
 
+**main:app**	
+
+main 代表 Python 檔案名稱（不包含 .py），app 是該檔案內部的 FastAPI 應用實例。
+
+換句話說，它告訴 uvicorn，我們的 API 定義在 main.py，並且 app 是 FastAPI 的實例。
+
 * 4 . 測試 API
 
 打開瀏覽器，訪問 http://localhost:8000/，應該會顯示 { "message": "Hello, World!" }。
