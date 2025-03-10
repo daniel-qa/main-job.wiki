@@ -58,6 +58,8 @@ uvicorn main:app --reload
 
 main 代表 Python 檔案名稱（不包含 .py），app 是該檔案內部的 FastAPI 應用實例。
 
+**--reload**	開發模式自動重新載入（Auto Reload），當 Python 代碼變更時，伺服器會自動重啟，適合開發環境使用。
+
 換句話說，它告訴 uvicorn，我們的 API 定義在 main.py，並且 app 是 FastAPI 的實例。
 
 * 4 . 測試 API
