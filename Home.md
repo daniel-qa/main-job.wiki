@@ -14,7 +14,7 @@
 
 ## 程式開發(Backend)
 
-## FastAPI
+## [FastAPI](https://github.com/daniel-qa/main-job/wiki/FastAPI)
 
 https://fastapi.tiangolo.com/zh-hant/
 
