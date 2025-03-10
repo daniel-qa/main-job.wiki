@@ -44,3 +44,12 @@ def read_item(item_id: int, q: str = None):
 def create_item(item: Item):
     return {"name": item.name, "price": item.price}
 ```
+
+* 3. 啟動應用
+
+在命令行中，使用 uvicorn 來啟動 FastAPI 應用：
+
+```
+uvicorn main:app --reload
+```
+這樣就會在 http://localhost:8000 啟動一個開發伺服器。你可以在瀏覽器中訪問它，或者使用 Postman 來測試。
