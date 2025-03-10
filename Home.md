@@ -16,8 +16,6 @@
 
 ## [FastAPI](https://github.com/daniel-qa/main-job/wiki/FastAPI)
 
-https://fastapi.tiangolo.com/zh-hant/
-
 ## Language
 
 ## [Python](https://github.com/daniel-qa/Python/wiki)
