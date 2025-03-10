@@ -9,3 +9,38 @@ FastAPI 是後端技術，用來處理並回應來自前端的請求，與處理
 ```
 pip install fastapi uvicorn
 ```
+
+* 創建 FastAPI 應用
+
+假設你創建一個名為 main.py 的檔案來定義後端應用，內容如下：
+
+```
+# main.py
+from fastapi import FastAPI
+from pydantic import BaseModel
+
+# 創建 FastAPI 應用
+app = FastAPI()
+
+# 定義請求數據模型
+class Item(BaseModel):
+    name: str
+    description: str = None
+    price: float
+    tax: float = None
+
+# 設計一個簡單的 GET 端點
+@app.get("/")
+def read_root():
+    return {"message": "Hello, World!"}
+
+# 設計一個帶參數的 GET 端點
+@app.get("/items/{item_id}")
+def read_item(item_id: int, q: str = None):
+    return {"item_id": item_id, "q": q}
+
+# 設計一個 POST 端點，接收 JSON 數據
+@app.post("/items/")
+def create_item(item: Item):
+    return {"name": item.name, "price": item.price}
+```
