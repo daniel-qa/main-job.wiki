@@ -46,7 +46,7 @@
 
 ### [MySQL](https://github.com/daniel-qa/Mysql/wiki)
 
-### [Cosmos DB](https://github.com/daniel-qa/Azure/wiki/Cosmos-DB)
+### [Cosmos DB (NOSQL)](https://github.com/daniel-qa/Azure/wiki/Cosmos-DB)
 
 ## IDE
 
