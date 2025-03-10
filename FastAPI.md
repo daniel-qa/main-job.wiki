@@ -53,3 +53,29 @@ def create_item(item: Item):
 uvicorn main:app --reload
 ```
 這樣就會在 http://localhost:8000 啟動一個開發伺服器。你可以在瀏覽器中訪問它，或者使用 Postman 來測試。
+
+* 4. 測試 API
+
+打開瀏覽器，訪問 http://localhost:8000/，應該會顯示 { "message": "Hello, World!" }。
+
+訪問 http://localhost:8000/items/42?q=example，應該會顯示類似 { "item_id": 42, "q": "example" }。
+
+使用 POST 請求到 http://localhost:8000/items/，傳送一個 JSON 格式的請求體：
+
+```
+{
+    "name": "Apple",
+    "description": "A red fruit",
+    "price": 1.2,
+    "tax": 0.1
+}
+```
+
+返回的結果將是：
+
+```
+{
+    "name": "Apple",
+    "price": 1.2
+}
+```
