@@ -58,7 +58,7 @@
 
 ## 生成式AI 應用
 
-### [Design to Code](https://github.com/daniel-qa/main-job/wiki/Design-to-Code)
+### [UI to Code](https://github.com/daniel-qa/main-job/wiki/Design-to-Code)
 
 ### [Generative AI](https://github.com/daniel-qa/Generative-AI-/wiki)
 
