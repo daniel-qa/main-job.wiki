@@ -3,7 +3,7 @@
 
 **把 Figma 结合 Locofy 来加速 Vue 3 项目的开发，整个流程大概是这样：**
 
-* 1 . 在 [Figma] 设计 UI
+* 1 . 在 [Figma](https://github.com/daniel-qa/main-job/wiki/Figma) 设计 UI
 
 先用 Figma 设计你的页面或组件，确保结构清晰。
 
