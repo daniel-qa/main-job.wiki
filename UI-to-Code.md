@@ -1,4 +1,4 @@
-# Design to Code
+# UI to Code
 
 
 **把 Figma 结合 Locofy 来加速 Vue 3 项目的开发，整个流程大概是这样：**
