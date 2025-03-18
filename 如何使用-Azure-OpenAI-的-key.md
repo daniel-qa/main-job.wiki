@@ -1,6 +1,8 @@
 # 如何使用 Azure OpenAI 的 key
 
-Azure OpenAI 服務提供了一個強大的 API，讓用戶可以**通過特定的 endpoint（端點）訪問 OpenAI 的模型**，例如 gpt-4o-mini。本 Wiki 條目將詳細介紹如何使用提供的 endpoint 和 API Key 與 Azure OpenAI 服務進行互動，並提供兩種使用方式的具體範例。
+Azure OpenAI 服務提供了一個強大的 API，讓用戶可以**通過特定的 endpoint（端點）訪問 OpenAI 的模型**，例如 gpt-4o-mini。
+
+以下將詳細介紹**如何使用提供的 endpoint 和 API Key 與 Azure OpenAI 服務進行互動，並提供兩種使用方式的具體範例**。
 
 ## Endpoint 詳情
 
