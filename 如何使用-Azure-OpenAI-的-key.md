@@ -67,7 +67,8 @@ curl -X POST \
 ```
 這個命令會發送一個聊天請求，問模型「你好，你好吗？」，並以助手身份回應。
 
-### 使用 Python 的 requests 庫
+### 使用 Python 的 requests 庫 
+[官方的參考](https://learn.microsoft.com/zh-tw/azure/ai-services/openai/assistants-reference-runs?tabs=python#create-thread-and-run)
 
 以下是 Python 的範例程式碼：
 
