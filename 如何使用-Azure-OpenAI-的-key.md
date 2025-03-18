@@ -109,7 +109,7 @@ OpenAI 提供了一個 Python 庫，讓您可以更方便地配置和使用 Azur
 from openai import AzureOpenAI
 
 client = AzureOpenAI(
-    azure_endpoint="https://aclassopenai.openai.azure.com/",
+    azure_endpoint="https://aclassopenai.openai.azure.com",
     api_key="6b4bxxxxxxxxxxxxxxxxxb36daniel",
     api_version="2025-01-01-preview"
 )
