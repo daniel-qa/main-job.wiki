@@ -43,11 +43,11 @@ API Key 是用於驗證請求的密鑰，確保只有授權用戶可以訪問服
 
 ### 請求標頭（Header）：
 
-* api-key：API Key 的值（6b4bxxxxxxxxxxxxxxxxxb36daniel）
+* **api-key**：API Key 的值（6b4bxxxxxxxxxxxxxxxxxb36daniel）
 
-* Content-Type：application/json
+* **Content-Type**：application/json
 
-* 請求主體（Body）：JSON 格式的訊息
+* **請求主體（Body）**：JSON 格式的訊息
 
 ### 使用 curl 的範例
 
