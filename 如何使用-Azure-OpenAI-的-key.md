@@ -142,3 +142,11 @@ print(response.choices[0].message.content)
 
  * 請注意，這是一個預覽版本，未來可能會有變更。
 
+
+***
+
+### 'Authorization': 'Bearer eyJhbG...'
+
+Authorization 头部的格式严格要求 Bearer 和 Token 之间 只能有 一个空格，不能有其他字符或换行，例如：
+
+✅ 正确格式（"Bearer" 后面一个空格，然后是 Token）
