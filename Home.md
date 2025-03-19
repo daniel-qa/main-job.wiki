@@ -67,7 +67,7 @@
 
 ## 生成式AI 應用
 
-### [Azure OpenAI](https://github.com/daniel-qa/main-job/wiki/Azure-OpenAI)
+### [Azure OpenAI](https://github.com/daniel-qa/Azure-OpenAI/wiki)
 
 ### [UI to Code](https://github.com/daniel-qa/main-job/wiki/UI-to-Code)
 
