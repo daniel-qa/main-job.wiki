@@ -13,6 +13,33 @@ Azure OpenAI 服務提供 **REST API 存取 OpenAI 的強大語言模型，包�
 | **模型調用方法** | `client.chat.completions.create` (直接與模型對話)       | `client.beta.threads.create_and_run` (透過 Assistant 互動)      |
 | **API 金鑰/端點配置** | 硬編碼 (不安全) 或環境變數                          | 環境變數 (安全)                                                |
 
+## 使用 .env 文件（推荐）
+
+**如果你不想手动设置环境变量，可以使用 .env 文件搭配 dotenv 库。**
+
+
+* 创建 .env 文件（放在项目根目录）
+
+```
+AZURE_OPENAI_API_KEY=your-api-key-here
+AZURE_OPENAI_ENDPOINT=https://your-endpoint.openai.azure.com
+```
+* 修改 Python 代码
+```
+from openai import AzureOpenAI
+from dotenv import load_dotenv
+import os
+
+# 载入 .env 文件中的环境变量
+load_dotenv()
+
+client = AzureOpenAI(
+    api_key=os.getenv("AZURE_OPENAI_API_KEY"),
+    api_version="2024-08-01-preview",
+    azure_endpoint=os.getenv("AZURE_OPENAI_ENDPOINT")
+)
+```
+
 ***
 
 | 特性                 | 代碼片段 1 (聊天完成)                                | 代碼片段 2 (Assistants API)                                  |
