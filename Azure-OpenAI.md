@@ -1,7 +1,9 @@
 # Azure OpenAI 
 
 
-[#](https://learn.microsoft.com/zh-tw/azure/ai-services/openai/) [#](https://learn.microsoft.com/zh-tw/azure/ai-services/openai/overview)
+[#](https://learn.microsoft.com/zh-tw/azure/ai-services/openai/)
+
+[# overview](https://learn.microsoft.com/zh-tw/azure/ai-services/openai/overview)
 
 [# Assistants API (Preview) runs reference](https://learn.microsoft.com/zh-tw/azure/ai-services/openai/assistants-reference-runs?tabs=python#create-thread-and-run)
 
