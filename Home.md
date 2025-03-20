@@ -2,6 +2,8 @@
 
 ### [網頁測試](https://github.com/daniel-qa/Web_UI_Test/wiki)
 
+### [Playwright](https://github.com/daniel-qa/Playwright/wiki)
+
 ## 程式開發(Frontend)
 
 ### [AI Testing](https://github.com/daniel-qa/AI-Testing/wiki)
