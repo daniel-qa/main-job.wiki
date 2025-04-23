@@ -36,6 +36,9 @@
 
 ### [WPF](https://github.com/daniel-qa/WPF/wiki)
 
+## IDE
+
+### [Visual Studio](https://github.com/daniel-qa/Visual-Studio/wiki)
 
 ## 版本控管
 
