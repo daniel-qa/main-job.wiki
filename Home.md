@@ -1,9 +1,7 @@
 
 ## 程式開發(Frontend)
 
-### [AI Testing](https://github.com/daniel-qa/AI-Testing/wiki)
-
-### [Vue JS](https://github.com/daniel-qa/Vue/wiki)
+### [Vue](https://github.com/daniel-qa/Vue/wiki)
 
 ### [Node JS](https://github.com/daniel-qa/Node.js/wiki)
 
