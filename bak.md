@@ -3,6 +3,17 @@
 
 * [vm dev](https://github.com/habookvibe/git-security/wiki/vm-dev)
 
+```
+chrome ,liu, notpad
+
+nvm 
+
+vs2026, vscode , claude code
+
+```
+
+***
+
 [網頁測試](https://github.com/daniel-qa/Web_UI_Test/wiki)
 
 [Playwright](https://github.com/daniel-qa/Playwright/wiki)
