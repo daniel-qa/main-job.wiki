@@ -13,6 +13,12 @@ nvm
 vs2026, vscode , claude code
 ```
 
+daily
+
+```
+git clone, npm install, npm run build
+```
+
 ***
 
 [網頁測試](https://github.com/daniel-qa/Web_UI_Test/wiki)
