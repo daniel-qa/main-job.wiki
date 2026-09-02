@@ -6,7 +6,7 @@
 base
 
 ```
-chrome ,liu, notpad
+chrome ,liu, notepad
 
 nvm 
 
