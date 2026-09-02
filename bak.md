@@ -3,13 +3,14 @@
 
 * [vm dev](https://github.com/habookvibe/git-security/wiki/vm-dev)
 
+base
+
 ```
 chrome ,liu, notpad
 
 nvm 
 
 vs2026, vscode , claude code
-
 ```
 
 ***
