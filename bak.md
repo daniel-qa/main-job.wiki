@@ -8,7 +8,7 @@ base
 ```
 chrome ,liu, notepad
 
-nvm ,git ,WinMegre
+nvm ,git ,WinMegre ,TortioseGit
 
 vs2026, vscode , claude code
 ```
@@ -19,7 +19,11 @@ daily
 git clone, npm install, npm run build
 ```
 
+* [TortioseGit 安裝問題](https://github.com/daniel-qa/main-job/wiki/TortioseGit-%E5%AE%89%E8%A3%9D%E5%95%8F%E9%A1%8C)
+
 ***
+
+
 
 [網頁測試](https://github.com/daniel-qa/Web_UI_Test/wiki)
 
