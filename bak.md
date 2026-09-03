@@ -8,7 +8,7 @@ base
 ```
 chrome ,liu, notepad
 
-nvm ,git ,WinMeger
+nvm ,git ,WinMegre
 
 vs2026, vscode , claude code
 ```
