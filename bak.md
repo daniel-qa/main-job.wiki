@@ -18,6 +18,10 @@ daily
 ```
 git clone, npm install, npm run build
 ```
+```
+設定 node  版本
+設定 donet 版本
+```
 
 * [TortioseGit 安裝問題](https://github.com/daniel-qa/main-job/wiki/TortioseGit-%E5%AE%89%E8%A3%9D%E5%95%8F%E9%A1%8C)
 
