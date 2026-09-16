@@ -23,6 +23,20 @@ git clone, npm install, npm run build
 設定 donet 版本
 ```
 
+```
+在專案目錄執行：
+
+dotnet new globaljson --sdk-version 8.0.425
+
+之後：
+
+dotnet build
+
+就會固定使用：
+
+8.0.425
+```
+
 * [TortioseGit 安裝問題](https://github.com/daniel-qa/main-job/wiki/TortioseGit-%E5%AE%89%E8%A3%9D%E5%95%8F%E9%A1%8C)
 
 ***
