@@ -139,3 +139,18 @@ Get-Service -Name SSDPSRV | Select-Object Name, Status, StartType
 找到 TEAMModelOS.exe 這一行
 觀察右邊的 「傳送 (B/秒)」 和 「接收 (B/秒)」 欄位,持續看個 1-2 分鐘
 ```
+
+***
+
+「限制成只允許本機(127.0.0.1/localhost)存取」這個防護,擋的是別人從 VM 的實際網路 IP 連進來,但你自己用 localhost 存取時,走的本來就是本機迴圈(loopback)這條路——這條路不會被防火牆規則擋到。
+
+用個比喻:
+
+你現在的用法 = 從家裡走到自己家的廚房(localhost → 永遠暢通)
+我們要擋的 = 別人從外面按你家門鈴進來(192.168.64.133:5001 → 這條路才會被擋)
+```
+Get-NetFirewallRule -DisplayName "Block-DevServer-5000-5001-In" -ErrorAction SilentlyContinue | Remove-NetFirewallRule
+New-NetFirewallRule -DisplayName "Block-DevServer-5000-5001-In" -Direction Inbound -Action Block -Protocol TCP -LocalPort 5000,5001 -Profile Any -Enabled True
+
+Get-NetFirewallRule -DisplayName "Block-DevServer-5000-5001-In" | Select-Object DisplayName, Enabled, Action, Direction
+```
