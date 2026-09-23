@@ -20,6 +20,10 @@ New-NetFirewallRule -DisplayName "永久封鎖 SMB TCP 445" -Direction Inbound -
 
 **指令**
 
+LLMNR (Link-Local Multicast Name Resolution，連結本地多點傳送名稱解析) 是微軟設計的一套協定，用在 Port UDP 5355。
+
+微軟自己的 STIG/CIS 安全基準也建議關閉。
+
 ```
 # TCP 封鎖規則
 $blockPorts = @(21,23,135,137,138,139,445,512,513,514,1433,1434,2049,3306,3389,4444,5432,5900,6379,6666,6667,27017,31337,111)
