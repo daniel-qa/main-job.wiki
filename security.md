@@ -46,3 +46,12 @@ New-NetFirewallRule -DisplayName "PersonalHardening-Block-Inbound-UDP" `
 ***
 
 **Print Spooler（列印服務）是知名的高風險服務——著名的 PrintNightmare 漏洞（CVE-2021-34527）** 就是透過這個服務達成遠端程式碼執行/權限提升，微軟至今仍持續修補相關漏洞。你沒有印表機需求的話，直接關閉是正確的做法。
+
+***
+
+| 檢查項 | 結果 |
+| --- | --- |
+| NetBIOS（137/138/139） | ✅ 完全消失（這次連 VMware 虛擬網卡都沒出現，可能是 VMnet 服務還沒啟動） |
+| LLMNR（5355） | ✅ 消失 |
+| mDNS（5353） | ✅ 消失 |
+| 高風險 Port 清單（21/22/23/3389/445/3306…等） | ✅ 一個都沒出現 |
