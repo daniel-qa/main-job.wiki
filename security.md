@@ -75,3 +75,14 @@ PSProvider        : Microsoft.PowerShell.Core\Registry
 
 
 關閉並重開 Edge 後,可以在網址列輸入 edge://policy 查看 EnableMediaRouter 是否顯示為已套用,或再跑一次 netstat -ano 確認 5353 不再出現。
+
+```
+Write-Host "--- 登錄機碼確認 ---"
+Get-ItemProperty -Path "HKLM:\SOFTWARE\Policies\Microsoft\Edge" -Name "EnableMediaRouter" -ErrorAction SilentlyContinue
+
+Write-Host "--- 是否還有 Edge 背景行程殘留 ---"
+Get-Process -Name msedge* -ErrorAction SilentlyContinue | Select-Object Id, Path
+
+Write-Host "--- 5353 是否還在監聽 ---"
+netstat -ano | findstr ":5353"
+```
