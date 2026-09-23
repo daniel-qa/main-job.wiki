@@ -16,6 +16,7 @@ New-NetFirewallRule -DisplayName "永久封鎖 SMB TCP 445" -Direction Inbound -
 
 新增 Inbound Block 規則（TCP+UDP），涵蓋 FTP(21)、Telnet(23)、SMB/RPC(135,137-139,445)、RDP(3389)、VNC(5900)、MSSQL(1433/1434)、MySQL(3306)、PostgreSQL(5432)、Redis(6379)、MongoDB(27017)、NFS/RPCbind(111,2049)、經典後門埠(4444,31337,6666-6667) — 套用在所有網路設定檔
 
+***
 
 **指令**
 
@@ -37,3 +38,7 @@ New-NetFirewallRule -DisplayName "PersonalHardening-Block-Inbound-UDP" `
     -Description "Explicit block of high-risk UDP ports for personal-use hardening"
 
 ```
+
+***
+
+**Print Spooler（列印服務）是知名的高風險服務——著名的 PrintNightmare 漏洞（CVE-2021-34527）** 就是透過這個服務達成遠端程式碼執行/權限提升，微軟至今仍持續修補相關漏洞。你沒有印表機需求的話，直接關閉是正確的做法。
