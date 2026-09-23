@@ -157,3 +157,44 @@ New-NetFirewallRule -DisplayName "Block-DevServer-5000-5001-In" -Direction Inbou
 
 Get-NetFirewallRule -DisplayName "Block-DevServer-5000-5001-In" | Select-Object DisplayName, Enabled, Action, Direction
 ```
+
+***
+
+```
+# 1. SMB - 直接停用服務(比防火牆封鎖更徹底)
+Set-Service -Name LanmanServer -StartupType Disabled
+Stop-Service -Name LanmanServer -Force -ErrorAction SilentlyContinue
+
+# 2. 停用所有啟用中網卡的 NetBIOS over TCP/IP (關閉 137/138/139)
+Get-WmiObject -Class Win32_NetworkAdapterConfiguration -Filter "IPEnabled=True" | ForEach-Object {
+    $r = $_.SetTcpipNetbios(2)
+    Write-Host ("Interface {0} -> SetTcpipNetbios(2) ReturnValue: {1}" -f $_.Description, $r.ReturnValue)
+}
+
+# 3. 停用 LLMNR
+$dnsPolicyPath = "HKLM:\SOFTWARE\Policies\Microsoft\Windows NT\DNSClient"
+if (-not (Test-Path $dnsPolicyPath)) { New-Item -Path $dnsPolicyPath -Force | Out-Null }
+New-ItemProperty -Path $dnsPolicyPath -Name "EnableMulticast" -PropertyType DWord -Value 0 -Force | Out-Null
+
+# 4. 停用系統層級 mDNS
+$mdnsPath = "HKLM:\SYSTEM\CurrentControlSet\Services\Dnscache\Parameters"
+if (-not (Test-Path $mdnsPath)) { New-Item -Path $mdnsPath -Force | Out-Null }
+New-ItemProperty -Path $mdnsPath -Name "EnableMDNS" -PropertyType DWord -Value 0 -Force | Out-Null
+
+# 5. 停用 SSDP Discovery (關閉 1900)
+Set-Service -Name SSDPSRV -StartupType Disabled
+Stop-Service -Name SSDPSRV -Force -ErrorAction SilentlyContinue
+
+# 6. 關閉 Delivery Optimization P2P 分享 (關閉 7680 對應的功能)
+$doPath = "HKLM:\SOFTWARE\Policies\Microsoft\Windows\DeliveryOptimization"
+if (-not (Test-Path $doPath)) { New-Item -Path $doPath -Force | Out-Null }
+New-ItemProperty -Path $doPath -Name "DODownloadMode" -PropertyType DWord -Value 0 -Force | Out-Null
+
+Write-Host ""
+Write-Host "=== Summary ==="
+Get-Service -Name LanmanServer, SSDPSRV | Select-Object Name, Status, StartType
+Get-ItemProperty -Path $dnsPolicyPath -Name "EnableMulticast"
+Get-ItemProperty -Path $mdnsPath -Name "EnableMDNS"
+Get-ItemProperty -Path $doPath -Name "DODownloadMode"
+
+```
