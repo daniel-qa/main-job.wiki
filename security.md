@@ -127,4 +127,13 @@ Get-Service -Name SSDPSRV | Select-Object Name, Status, StartType
 | SSDP(1900) | 服務停用 |
 | Delivery Optimization(7680) | 原則設定 |
 
+***
 
+* **查看網路影像流量**
+
+在 VM 裡:
+
+按 Win + R,輸入 resmon,開啟「資源監視器」
+切到 「網路」 分頁
+找到 TEAMModelOS.exe 這一行
+觀察右邊的 「傳送 (B/秒)」 和 「接收 (B/秒)」 欄位,持續看個 1-2 分鐘
