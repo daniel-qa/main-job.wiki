@@ -17,7 +17,8 @@ New-NetFirewallRule -DisplayName "永久封鎖 SMB TCP 445" -Direction Inbound -
 新增 Inbound Block 規則（TCP+UDP），涵蓋 FTP(21)、Telnet(23)、SMB/RPC(135,137-139,445)、RDP(3389)、VNC(5900)、MSSQL(1433/1434)、MySQL(3306)、PostgreSQL(5432)、Redis(6379)、MongoDB(27017)、NFS/RPCbind(111,2049)、經典後門埠(4444,31337,6666-6667) — 套用在所有網路設定檔
 
 
-指令
+**指令**
+
 ```
 # TCP 封鎖規則
 $blockPorts = @(21,23,135,137,138,139,445,512,513,514,1433,1434,2049,3306,3389,4444,5432,5900,6379,6666,6667,27017,31337,111)
