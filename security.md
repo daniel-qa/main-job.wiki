@@ -70,3 +70,6 @@ PSDrive           : HKLM
 PSProvider        : Microsoft.PowerShell.Core\Registry
 ```
 設定完成:EnableMediaRouter = 0 已寫入 HKLM:\SOFTWARE\Policies\Microsoft\Edge。
+
+
+關閉並重開 Edge 後,可以在網址列輸入 edge://policy 查看 EnableMediaRouter 是否顯示為已套用,或再跑一次 netstat -ano 確認 5353 不再出現。
