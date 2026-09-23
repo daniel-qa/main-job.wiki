@@ -147,7 +147,9 @@ Get-Service -Name SSDPSRV | Select-Object Name, Status, StartType
 用個比喻:
 
 你現在的用法 = 從家裡走到自己家的廚房(localhost → 永遠暢通)
+
 我們要擋的 = 別人從外面按你家門鈴進來(192.168.64.133:5001 → 這條路才會被擋)
+
 ```
 Get-NetFirewallRule -DisplayName "Block-DevServer-5000-5001-In" -ErrorAction SilentlyContinue | Remove-NetFirewallRule
 New-NetFirewallRule -DisplayName "Block-DevServer-5000-5001-In" -Direction Inbound -Action Block -Protocol TCP -LocalPort 5000,5001 -Profile Any -Enabled True
