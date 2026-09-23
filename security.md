@@ -117,3 +117,13 @@ Get-NetFirewallRule -DisplayName "Block-SMB-445-In" | Select-Object DisplayName,
 Get-ItemProperty -Path $dnsPolicyPath -Name "EnableMulticast"
 Get-Service -Name SSDPSRV | Select-Object Name, Status, StartType
 ```
+
+項目	方式
+445(SMB)	服務直接停用(LanmanServer)
+137/138/139(NetBIOS)	NetBIOS over TCP/IP 停用
+LLMNR(5355)	登錄機碼原則
+mDNS(5353)	登錄機碼(Dnscache)
+SSDP(1900)	服務停用
+Delivery Optimization(7680)	原則設定
+
+
