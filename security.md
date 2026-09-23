@@ -196,5 +196,4 @@ Get-Service -Name LanmanServer, SSDPSRV | Select-Object Name, Status, StartType
 Get-ItemProperty -Path $dnsPolicyPath -Name "EnableMulticast"
 Get-ItemProperty -Path $mdnsPath -Name "EnableMDNS"
 Get-ItemProperty -Path $doPath -Name "DODownloadMode"
-
 ```
