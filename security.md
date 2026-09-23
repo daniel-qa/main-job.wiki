@@ -58,7 +58,7 @@ New-NetFirewallRule -DisplayName "PersonalHardening-Block-Inbound-UDP" `
 
 ***
 
-* **Edge/Chromium 有一個官方支援的**企業原則(Policy)可以直接停用 Google Cast/區網裝置投放功能(這連帶會停用它的 mDNS 本機探索),叫做 EnableMediaRouter。**
+* **Edge/Chromium 有一個官方支援的企業原則(Policy)可以直接停用 Google Cast/區網裝置投放功能(這連帶會停用它的 mDNS 本機探索),叫做 EnableMediaRouter。**
 
 
 ```
