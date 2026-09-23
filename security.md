@@ -86,3 +86,34 @@ Get-Process -Name msedge* -ErrorAction SilentlyContinue | Select-Object Id, Path
 Write-Host "--- 5353 是否還在監聽 ---"
 netstat -ano | findstr ":5353"
 ```
+
+all
+
+```
+# 1. 封鎖 SMB (445) 對外連入
+Get-NetFirewallRule -DisplayName "Block-SMB-445-In" -ErrorAction SilentlyContinue | Remove-NetFirewallRule
+New-NetFirewallRule -DisplayName "Block-SMB-445-In" -Direction Inbound -Action Block -Protocol TCP -LocalPort 445 -Profile Any -Enabled True
+
+# 2. 停用所有啟用中網卡的 NetBIOS over TCP/IP (關閉 137/138/139)
+Get-WmiObject -Class Win32_NetworkAdapterConfiguration -Filter "IPEnabled=True" | ForEach-Object {
+    $r = $_.SetTcpipNetbios(2)
+    Write-Host ("Interface {0} -> SetTcpipNetbios(2) ReturnValue: {1}" -f $_.Description, $r.ReturnValue)
+}
+
+# 3. 停用 LLMNR
+$dnsPolicyPath = "HKLM:\SOFTWARE\Policies\Microsoft\Windows NT\DNSClient"
+if (-not (Test-Path $dnsPolicyPath)) { New-Item -Path $dnsPolicyPath -Force | Out-Null }
+New-ItemProperty -Path $dnsPolicyPath -Name "EnableMulticast" -PropertyType DWord -Value 0 -Force | Out-Null
+Write-Host "LLMNR disabled"
+
+# 4. 停用 SSDP Discovery (關閉 1900)
+Set-Service -Name SSDPSRV -StartupType Disabled
+Stop-Service -Name SSDPSRV -Force -ErrorAction SilentlyContinue
+Write-Host "SSDP service disabled"
+
+Write-Host ""
+Write-Host "=== Summary ==="
+Get-NetFirewallRule -DisplayName "Block-SMB-445-In" | Select-Object DisplayName, Enabled
+Get-ItemProperty -Path $dnsPolicyPath -Name "EnableMulticast"
+Get-Service -Name SSDPSRV | Select-Object Name, Status, StartType
+```
