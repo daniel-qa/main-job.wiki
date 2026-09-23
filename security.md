@@ -55,3 +55,18 @@ New-NetFirewallRule -DisplayName "PersonalHardening-Block-Inbound-UDP" `
 | LLMNR（5355） | ✅ 消失 |
 | mDNS（5353） | ✅ 消失 |
 | 高風險 Port 清單（21/22/23/3389/445/3306…等） | ✅ 一個都沒出現 |
+
+***
+
+* **Edge/Chromium 有一個官方支援的**企業原則(Policy)可以直接停用 Google Cast/區網裝置投放功能(這連帶會停用它的 mDNS 本機探索),叫做 EnableMediaRouter。**
+
+
+```
+EnableMediaRouter : 0
+PSPath            : Microsoft.PowerShell.Core\Registry::HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge
+PSParentPath      : Microsoft.PowerShell.Core\Registry::HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft
+PSChildName       : Edge
+PSDrive           : HKLM
+PSProvider        : Microsoft.PowerShell.Core\Registry
+```
+設定完成:EnableMediaRouter = 0 已寫入 HKLM:\SOFTWARE\Policies\Microsoft\Edge。
