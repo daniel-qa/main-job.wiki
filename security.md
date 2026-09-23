@@ -7,3 +7,7 @@ New-NetFirewallRule -DisplayName "永久封鎖 RPC TCP 135" -Direction Inbound -
 New-NetFirewallRule -DisplayName "永久封鎖 NetBIOS TCP 139" -Direction Inbound -Protocol TCP -LocalPort 139 -Action Block -Profile Any
 New-NetFirewallRule -DisplayName "永久封鎖 SMB TCP 445" -Direction Inbound -Protocol TCP -LocalPort 445 -Action Block -Profile Any
 ```
+***
+
+
+* **3389 (RDP)、445 (SMB)、5900 (VNC) 絕對不該暴露在公網**
