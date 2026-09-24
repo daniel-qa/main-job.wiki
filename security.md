@@ -208,3 +208,10 @@ Get-ItemProperty -Path $doPath -Name "DODownloadMode"
 ```
 
 * [seclog](https://github.com/daniel-qa/main-job/wiki/seclog)
+
+
+***
+
+```
+Stop-Process -Name "PerfWatson2" -Force -ErrorAction SilentlyContinue
+```
