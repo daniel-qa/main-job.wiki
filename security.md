@@ -8,6 +8,15 @@ New-NetFirewallRule -DisplayName "永久封鎖 RPC TCP 135" -Direction Inbound -
 New-NetFirewallRule -DisplayName "永久封鎖 NetBIOS TCP 139" -Direction Inbound -Protocol TCP -LocalPort 139 -Action Block -Profile Any
 New-NetFirewallRule -DisplayName "永久封鎖 SMB TCP 445" -Direction Inbound -Protocol TCP -LocalPort 445 -Action Block -Profile Any
 ```
+
+```
+把 <PID> 換成你看到的那個實際數字
+
+Get-CimInstance Win32_Service -Filter "ProcessId=<PID>" | Select-Object Name, DisplayName, State
+
+Get-CimInstance Win32_Service -Filter "ProcessId=3364" | Select-Object Name, DisplayName, State
+```
+
 ***
 
 
