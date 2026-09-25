@@ -239,3 +239,16 @@ Xbox Game Bar 相關服務 — 沒在玩遊戲可停用
 「傳送選用診斷資料」(設定 → 隱私權與安全性 → 診斷與意見反應)
 建議內容 / 動態磚建議 / 「取得使用這台裝置的相關提示」
 ```
+
+
+* **關閉 Chrome 的 EnableMediaRouter 原則**
+
+```
+IN
+$scriptPath = "C:\Users\adam\AppData\Local\Temp\claude\C--Users-adam\6cee7682-582e-48be-a886-d1da16292be3\scratchpad\harden8.ps1"
+Start-Process powershell.exe -Verb RunAs -ArgumentList "-NoExit","-ExecutionPolicy","Bypass","-File","`"$scriptPath`""
+Write-Output "Elevation prompt triggered - please click Yes on the UAC dialog"
+
+OUT
+Elevation prompt triggered - please click Yes on the UAC dialog
+```
