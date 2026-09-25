@@ -4,7 +4,9 @@
 
 * 3 .Win 不需要服務，VSCode 不需要服務，停用
 
-* 4 .資源監視器: 查看異常網路流量
+* 4. 關閉 Wake-on-LAN  
+
+* 5 .資源監視器: 查看異常網路流量
 ```
 New-NetFirewallRule -DisplayName "永久封鎖 RPC TCP 135" -Direction Inbound -Protocol TCP -LocalPort 135 -Action Block -Profile Any
 New-NetFirewallRule -DisplayName "永久封鎖 NetBIOS TCP 139" -Direction Inbound -Protocol TCP -LocalPort 139 -Action Block -Profile Any
