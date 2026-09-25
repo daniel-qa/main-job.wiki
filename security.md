@@ -219,3 +219,7 @@ Get-ItemProperty -Path $doPath -Name "DODownloadMode"
 ```
 Stop-Process -Name "PerfWatson2" -Force -ErrorAction SilentlyContinue
 ```
+
+***
+
+* 關掉 oneDrive
