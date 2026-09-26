@@ -252,3 +252,9 @@ Write-Output "Elevation prompt triggered - please click Yes on the UAC dialog"
 OUT
 Elevation prompt triggered - please click Yes on the UAC dialog
 ```
+
+***
+
+* **Windows 搜尋整合網頁/Bing 結果」這個功能關掉**
+
+WebView2 行程是被 SearchHost.exe 呼叫的(--webview-exe-name=SearchHost.exe)，也就是 Windows 開始功能表/工作列搜尋在用它來顯示「網頁搜尋結果」(整合 Bing 搜尋、新聞卡片這類內容)。
