@@ -258,3 +258,9 @@ Elevation prompt triggered - please click Yes on the UAC dialog
 * **Windows 搜尋整合網頁/Bing 結果」這個功能關掉**
 
 WebView2 行程是被 SearchHost.exe 呼叫的(--webview-exe-name=SearchHost.exe)，也就是 Windows 開始功能表/工作列搜尋在用它來顯示「網頁搜尋結果」(整合 Bing 搜尋、新聞卡片這類內容)。
+
+***
+
+* 找到真正原因了：Realtek 網卡驅動昨天被 Windows Update 更新過(驅動日期 2025-12-24)，新版驅動把「Shutdown Wake-On-Lan」這個選項改名/替換成一個新屬性 S5WakeOnLan(關機網路喚醒)，而這個新屬性預設是「開啟」，導致 Wake-on-LAN 又被重新啟用了 — 這不是設定被入侵或誰動了手腳，是驅動更新的副作用。
+
+我現在把新的 S5WakeOnLan 也關掉。
