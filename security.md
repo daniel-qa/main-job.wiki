@@ -23,6 +23,23 @@ Get-CimInstance Win32_Service -Filter "ProcessId=3364" | Select-Object Name, Dis
 
 * vm 封鎖 135
 
+
+1 .先建立規則:
+
+
+```
+New-NetFirewallRule -DisplayName "Block VM to Host and LAN" -Direction Outbound -Action Block -Protocol Any -RemoteAddress 192.168.0.0/24,192.168.56.0/24,192.168.64.1 -Profile Any -Enabled True
+```
+成功會印出規則內容,沒有紅字。
+
+再確認規則存在:
+
+
+```
+Get-NetFirewallRule -DisplayName "Block VM to Host and LAN" | Select DisplayName,Enabled,Action,Direction
+```
+最後測試(整段複製貼上):
+
 ```
 foreach ($p in 135,49664,49665,49666,49667,49669) {
   $r = Test-NetConnection 192.168.0.245 -Port $p -WarningAction SilentlyContinue
