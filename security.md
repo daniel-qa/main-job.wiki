@@ -21,6 +21,15 @@ Get-CimInstance Win32_Service -Filter "ProcessId=<PID>" | Select-Object Name, Di
 Get-CimInstance Win32_Service -Filter "ProcessId=3364" | Select-Object Name, DisplayName, State
 ```
 
+* vm 封鎖 135
+
+```
+foreach ($p in 135,49664,49665,49666,49667,49669) {
+  $r = Test-NetConnection 192.168.0.245 -Port $p -WarningAction SilentlyContinue
+  "{0} -> {1}" -f $p,$r.TcpTestSucceeded
+}
+```
+
 ***
 
 
