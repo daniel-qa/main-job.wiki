@@ -264,3 +264,115 @@ WebView2 行程是被 SearchHost.exe 呼叫的(--webview-exe-name=SearchHost.exe
 * 找到真正原因了：Realtek 網卡驅動昨天被 Windows Update 更新過(驅動日期 2025-12-24)，新版驅動把「Shutdown Wake-On-Lan」這個選項改名/替換成一個新屬性 S5WakeOnLan(關機網路喚醒)，而這個新屬性預設是「開啟」，導致 Wake-on-LAN 又被重新啟用了 — 這不是設定被入侵或誰動了手腳，是驅動更新的副作用。
 
 我現在把新的 S5WakeOnLan 也關掉。
+
+***
+
+這是完整的 harden-all.ps1，你可以複製存到固定位置（例如 C:\Users\daniel\harden-all.ps1），重設後用系統管理員身分執行：
+
+```
+$log = Join-Path $PSScriptRoot 'harden-all.log'
+Start-Transcript -Path $log -Force | Out-Null
+$ErrorActionPreference = 'Continue'
+function Step($m) { Write-Host "`n== $m" -ForegroundColor Cyan }
+function SetReg($path, $name, $val, $type = 'DWord') {
+    if (-not (Test-Path $path)) { New-Item -Path $path -Force | Out-Null }
+    New-ItemProperty -Path $path -Name $name -PropertyType $type -Value $val -Force | Out-Null
+}
+function NetOk { try { [bool](Resolve-DnsName api.anthropic.com -Type A -DnsOnly -ErrorAction Stop) -and (Test-NetConnection api.anthropic.com -Port 443 -InformationLevel Quiet -WarningAction SilentlyContinue) } catch { $false } }
+
+Step '1. Firewall'
+Get-NetFirewallRule -DisplayName 'PersonalHardening-*' -ErrorAction SilentlyContinue | Remove-NetFirewallRule
+$tcp = 21,23,135,137,138,139,445,512,513,514,1433,1434,2049,3306,3389,4444,5432,5900,6379,6666,6667,27017,31337,111
+$udp = 137,138,111,2049,1434
+New-NetFirewallRule -DisplayName 'PersonalHardening-Block-Inbound-TCP' -Direction Inbound -Action Block -Protocol TCP -LocalPort $tcp -Profile Any -Enabled True | Out-Null
+New-NetFirewallRule -DisplayName 'PersonalHardening-Block-Inbound-UDP' -Direction Inbound -Action Block -Protocol UDP -LocalPort $udp -Profile Any -Enabled True | Out-Null
+New-NetFirewallRule -DisplayName 'PersonalHardening-LAN-TCP' -Direction Inbound -Action Block -Protocol TCP -RemoteAddress LocalSubnet -Profile Any -Enabled True | Out-Null
+New-NetFirewallRule -DisplayName 'PersonalHardening-NoPing-v4' -Direction Inbound -Action Block -Protocol ICMPv4 -IcmpType 8 -Profile Any -Enabled True | Out-Null
+New-NetFirewallRule -DisplayName 'PersonalHardening-NoPing-v6' -Direction Inbound -Action Block -Protocol ICMPv6 -IcmpType 128 -Profile Any -Enabled True | Out-Null
+Set-NetFirewallProfile -Profile Domain,Private,Public -Enabled True -DefaultInboundAction Block
+Get-NetConnectionProfile | Set-NetConnectionProfile -NetworkCategory Public
+Set-NetFirewallRule -DisplayGroup 'Network Discovery','網路探索' -Enabled False -ErrorAction SilentlyContinue
+
+Step '2. Services'
+foreach ($s in 'LanmanServer','Spooler','SSDPSRV','DiagTrack','upnphost','RemoteRegistry','CDPSvc','CDPUserSvc*','FDResPub','fdPHost','WcnSvc','lltdsvc','SharedAccess','WlanSvc') {
+    Get-Service -Name $s -ErrorAction SilentlyContinue | ForEach-Object {
+        Stop-Service $_ -Force -ErrorAction SilentlyContinue
+        Set-Service $_.Name -StartupType Disabled -ErrorAction SilentlyContinue
+    }
+}
+SetReg 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\System' 'EnableCdp' 0
+
+Step '3. NetBIOS / LLMNR / mDNS / DO P2P / Cast'
+Get-CimInstance Win32_NetworkAdapterConfiguration -Filter 'IPEnabled=True' |
+    Invoke-CimMethod -MethodName SetTcpipNetbios -Arguments @{TcpipNetbiosOptions=2} | Out-Null
+SetReg 'HKLM:\SOFTWARE\Policies\Microsoft\Windows NT\DNSClient' 'EnableMulticast' 0
+SetReg 'HKLM:\SYSTEM\CurrentControlSet\Services\Dnscache\Parameters' 'EnableMDNS' 0
+SetReg 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\DeliveryOptimization' 'DODownloadMode' 0
+SetReg 'HKLM:\SOFTWARE\Policies\Google\Chrome' 'EnableMediaRouter' 0
+SetReg 'HKLM:\SOFTWARE\Policies\Microsoft\Edge' 'EnableMediaRouter' 0
+foreach ($c in 'ms_rspndr','ms_lltdio','ms_server') {
+    Get-NetAdapterBinding -ComponentID $c -ErrorAction SilentlyContinue | Where-Object Enabled |
+        ForEach-Object { Disable-NetAdapterBinding -Name $_.Name -ComponentID $c -ErrorAction SilentlyContinue }
+}
+
+Step '4. Wake-on-LAN + Wi-Fi off'
+Get-NetAdapter -Physical | ForEach-Object {
+    Set-NetAdapterPowerManagement -Name $_.Name -WakeOnMagicPacket Disabled -WakeOnPattern Disabled -ErrorAction SilentlyContinue
+    Get-NetAdapterAdvancedProperty -Name $_.Name -ErrorAction SilentlyContinue |
+        Where-Object { $_.RegistryKeyword -match 'WakeOn|WOL|S5Wake|PME' -and $_.DisplayValue -in 'Enabled','Enable' } |
+        ForEach-Object { Set-NetAdapterAdvancedProperty -Name $_.Name -RegistryKeyword $_.RegistryKeyword -RegistryValue 0 -ErrorAction SilentlyContinue }
+}
+Get-NetAdapter -Physical | Where-Object { $_.PhysicalMediaType -match '802.11' } | Disable-NetAdapter -Confirm:$false -ErrorAction SilentlyContinue
+
+Step '5. Defender / SmartScreen / UAC / AutoRun / SMBv1 / remote access'
+Set-MpPreference -DisableRealtimeMonitoring $false -DisableBehaviorMonitoring $false -DisableIOAVProtection $false -DisableScriptScanning $false
+Set-MpPreference -MAPSReporting Advanced -SubmitSamplesConsent SendSafeSamples -PUAProtection Enabled -CloudBlockLevel High -EnableNetworkProtection Enabled
+$asr = 'BE9BA2D9-53EA-4CDC-84E5-9B1EEEE46550','D3E037E1-3EB8-44C8-A917-57927947596D','5BEB7EFE-FD9A-4556-801D-275E5FFC04CC','92E97FA1-2EDF-4476-BDD6-9DD0B4DDDC7B','75668C1F-73B5-4CF0-BB93-3ECF5CB7CC84','9E6C4E1F-7D60-472F-BA1A-A39EF669E4B2','E6DB77E5-3DF2-4CF1-B95A-636979351E5B'
+Add-MpPreference -AttackSurfaceReductionRules_Ids $asr -AttackSurfaceReductionRules_Actions ($asr | ForEach-Object { 'Enabled' })
+SetReg 'HKLM:\SYSTEM\CurrentControlSet\Control\Lsa' 'RunAsPPL' 1
+SetReg 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\System' 'EnableSmartScreen' 1
+SetReg 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\System' 'ShellSmartScreenLevel' 'Block' 'String'
+SetReg 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System' 'EnableLUA' 1
+SetReg 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System' 'ConsentPromptBehaviorAdmin' 2
+SetReg 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Explorer' 'NoDriveTypeAutoRun' 255
+Disable-WindowsOptionalFeature -Online -FeatureName SMB1Protocol -NoRestart -ErrorAction SilentlyContinue | Out-Null
+SetReg 'HKLM:\SYSTEM\CurrentControlSet\Control\Terminal Server' 'fDenyTSConnections' 1
+SetReg 'HKLM:\SYSTEM\CurrentControlSet\Control\Remote Assistance' 'fAllowToGetHelp' 0
+
+Step 'Connectivity check before the risky steps'
+Start-Sleep 3
+$ok1 = NetOk
+Write-Host "net ok after steps 1-5: $ok1"
+
+Step '6. IPv6 off + block LAN UDP (auto-rollback if network breaks)'
+if ($ok1) {
+    Get-NetAdapterBinding -ComponentID ms_tcpip6 -ErrorAction SilentlyContinue | Where-Object Enabled |
+        ForEach-Object { Disable-NetAdapterBinding -Name $_.Name -ComponentID ms_tcpip6 -ErrorAction SilentlyContinue }
+    SetReg 'HKLM:\SYSTEM\CurrentControlSet\Services\Tcpip6\Parameters' 'DisabledComponents' 255
+    New-NetFirewallRule -DisplayName 'PersonalHardening-LAN-UDP-All' -Direction Inbound -Action Block -Protocol UDP -RemoteAddress LocalSubnet -LocalPort 1-67,69-65535 -Profile Any -Enabled True | Out-Null
+    Start-Sleep 5
+    $ok2 = NetOk
+    Write-Host "net ok after step 6: $ok2"
+    if (-not $ok2) {
+        Write-Host 'NETWORK BROKEN -> rolling back step 6' -ForegroundColor Red
+        Remove-NetFirewallRule -DisplayName 'PersonalHardening-LAN-UDP-All' -ErrorAction SilentlyContinue
+        Enable-NetAdapterBinding -Name * -ComponentID ms_tcpip6 -ErrorAction SilentlyContinue
+        Remove-ItemProperty 'HKLM:\SYSTEM\CurrentControlSet\Services\Tcpip6\Parameters' -Name DisabledComponents -ErrorAction SilentlyContinue
+    }
+} else { Write-Host 'Skipped step 6: network already not OK' -ForegroundColor Yellow }
+
+Step 'Summary'
+Get-NetFirewallRule -DisplayName 'PersonalHardening-*' | Select-Object DisplayName,Enabled,Action | Format-Table -AutoSize
+Get-Service LanmanServer,Spooler,SSDPSRV,DiagTrack,CDPSvc,WlanSvc | Select-Object Name,Status,StartType | Format-Table -AutoSize
+Get-NetAdapter -Physical | Select-Object Name,Status | Format-Table -AutoSize
+Write-Host 'DONE' -ForegroundColor Green
+Stop-Transcript | Out-Null
+```
+使用方式：以系統管理員開 PowerShell，執行 powershell -ExecutionPolicy Bypass -File C:\Users\daniel\harden-all.ps1。
+
+還原（需要時）
+```
+防火牆：Get-NetFirewallRule -DisplayName 'PersonalHardening-*' | Remove-NetFirewallRule
+IPv6：Enable-NetAdapterBinding -Name * -ComponentID ms_tcpip6，並刪除 DisabledComponents 後重開機
+Wi-Fi：Set-Service WlanSvc -StartupType Automatic; Start-Service WlanSvc; Enable-NetAdapter -Name 'Wi-Fi'
+```
