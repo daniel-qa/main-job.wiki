@@ -1,2 +1,2 @@
 
-* [LSA](https://github.com/daniel-qa/main-job/wiki/LSA)
+* [**LSA**](https://github.com/daniel-qa/main-job/wiki/LSA)
