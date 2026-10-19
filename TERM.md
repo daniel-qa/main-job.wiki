@@ -1,4 +1,2 @@
 
-* [LSA] 是 Windows 負責登入驗證的程序（lsass.exe），記憶體裡存著你的密碼雜湊和登入憑證。開啟 LSA 保護後，它會變成受保護程序，沒有微軟簽章的程式就讀不到它的記憶體，能擋住 Mimikatz 這類竊取密碼的工具。
-
-開啟方式：Windows 安全性 > 裝置安全性 > 核心隔離 > 「本機安全性授權保護」打開，重開機生效。
+* [LSA](https://github.com/daniel-qa/main-job/wiki/LSA)
