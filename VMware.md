@@ -16,7 +16,7 @@ DisableDeleteNotify = 0
 
 VMware Tools 的 shrink 被停用，所以 B 不能用。
 
-執行回收
+* **執行回收**
 
 ```
 Optimize-Volume -DriveLetter C -ReTrim -Verbose
