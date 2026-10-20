@@ -1,4 +1,8 @@
 
+* **VM Clean UP Disk**
+
+ Manage -> VM Clean UP Disk
+
 *  **最佳化磁碟機 C 槽並執行清理（TRIM）與詳細記錄**
 
 ```
