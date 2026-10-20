@@ -1,5 +1,23 @@
 
-* **Optimize-Volume -DriveLetter C -ReTrim -Verbose**
+*  **最佳化磁碟機 C 槽並執行清理（TRIM）與詳細記錄**
+
+或者更直白地說：
+
+對 C 槽進行 TRIM 效能最佳化（顯示詳細過程）
+
+詞彙對照表
+
+```
+Optimize-Volume：最佳化磁碟機 / 磁碟最佳化
+
+-DriveLetter C：指定磁碟機代號 C 槽
+
+-ReTrim：重新執行 TRIM（針對 SSD 的空間清理與效能維護指令）
+
+-Verbose：詳細資料 / 詳細輸出
+```
+
+**Optimize-Volume -DriveLetter C -ReTrim -Verbose**
 
 在 VM（虛擬機器） 環境中，執行這個指令（特別是針對 SSD 或是使用動態配置磁碟的虛擬化環境）其實非常重要，它的作用和實體電腦有些許不同，主要體現在以下幾個方面：
 
