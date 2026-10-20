@@ -4,3 +4,5 @@
 * [bak](https://github.com/daniel-qa/main-job/wiki/bak)
 
 * [security](https://github.com/daniel-qa/main-job/wiki/security)
+
+* [VMware](https://github.com/daniel-qa/main-job/wiki/VMware)
