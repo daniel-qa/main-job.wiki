@@ -1,6 +1,10 @@
 
 *  **最佳化磁碟機 C 槽並執行清理（TRIM）與詳細記錄**
 
+```
+Optimize-Volume -DriveLetter C -ReTrim -Verbose
+```
+
 或者更直白地說：
 
 對 C 槽進行 TRIM 效能最佳化（顯示詳細過程）
